@@ -36,6 +36,6 @@ const file=document.getElementById('settingsFile');document.getElementById('impo
 document.getElementById('resetAll').onclick=()=>{if(confirm('Obnovit všechny původní hodnoty?')){apply(defaults);save();}};
 let opened=[];window.addEventListener('beforeprint',()=>{opened=Array.from(document.querySelectorAll('details')).map(e=>[e,e.open]);opened.forEach(([e])=>e.open=true);});window.addEventListener('afterprint',()=>opened.forEach(([e,v])=>e.open=v));document.getElementById('printCalc').onclick=()=>window.print();
 try{const saved=localStorage.getItem(key);if(saved)apply(JSON.parse(saved));else if(embedded)apply(embedded);}catch(e){if(embedded)apply(embedded);}
-document.addEventListener('input',e=>{if(fields().includes(e.target))save();});document.addEventListener('change',e=>{if(fields().includes(e.target))save();});save();
+window.cloudAdapter={id:'car',capture,apply};document.addEventListener('input',e=>{if(fields().includes(e.target))save();});document.addEventListener('change',e=>{if(fields().includes(e.target))save();});save();
 })();
-</script></html>
+</script><script type="module" src="./cloud.js?v=1"></script></html>
