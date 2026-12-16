@@ -1,7 +1,7 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {getFirestore,doc,getDocFromServer,onSnapshot,runTransaction,serverTimestamp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
-const app=initializeApp({apiKey:'AIzaSyDpJhjtc1sheoBpcNuUjRoYrkCG1-uEc3k',authDomain:'kalkulacky-effdb.firebaseapp.com',projectId:'kalkulacky-effdb',storageBucket:'kalkulacky-effdb.firebasestorage.app',messagingSenderId:'300663825287',appId:'1:300663825287:web:6196e2cd79553b27036922'});
+const app=initializeApp({apiKey:'AIzaSyDpJhjtclsheoBpcNuUjRoYrkCG1-uEc3k',authDomain:'kalkulacky-effdb.firebaseapp.com',projectId:'kalkulacky-effdb',storageBucket:'kalkulacky-effdb.firebasestorage.app',messagingSenderId:'300663825287',appId:'1:300663825287:web:6196e2cd79553b27036922'});
 const auth=getAuth(app),db=getFirestore(app),a=window.cloudAdapter,admin='melichar.mirek@gmail.com';
 const main=document.querySelector('main'), panel=document.createElement('div');panel.style.cssText='padding:10px;margin:8px 0;border:1px solid #ccd9d5;border-radius:8px;background:#fff;color:#173b35;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:13px system-ui';
 const status=document.createElement('span');status.style.flexBasis='100%';panel.append(status);main.prepend(panel);
