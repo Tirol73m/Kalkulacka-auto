@@ -22,7 +22,8 @@ const priorEntry=calcEntry;calcEntry=function(a,b,km){priorEntry(a,b,km);extende
 const fields=()=>Array.from(document.querySelectorAll('main input[id]:not([type=file]),main select[id]'));
 const capture=()=>Object.fromEntries(fields().map(e=>[e.id,e.type==='checkbox'?e.checked:e.value]));
 const defaults=capture(), embedded=/*STATE_START*/null/*STATE_END*/;
-const key='vehicle-tco-v9:'+location.pathname+':'+(embedded?JSON.stringify(embedded).split('').reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))|0,0):'base');
+const copyId=new URLSearchParams(location.hash.slice(1)).get('kopie');
+const key=copyId?'calculator-copy:car:'+copyId:'vehicle-tco-v9:'+location.pathname+':'+(embedded?JSON.stringify(embedded).split('').reduce((h,c)=>(Math.imul(h,31)+c.charCodeAt(0))|0,0):'base');
 const status=t=>document.getElementById('saveStatus').textContent=t;
 function apply(data){if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Neplatné nastavení');for(const e of fields()){if(!Object.prototype.hasOwnProperty.call(data,e.id))continue;const v=data[e.id];if(e.type==='checkbox'){if(typeof v==='boolean')e.checked=v;}else if(typeof v==='string'||typeof v==='number'){e.value=String(v);if(e.type==='select-one'&&!e.value)e.value=defaults[e.id];}}calc();updateNames();}
 function save(){if(new URLSearchParams(location.hash.slice(1)).has("sdileni"))return;try{localStorage.setItem(key,JSON.stringify(capture()));status('Změny automaticky uloženy v tomto prohlížeči.');}catch(e){status('Automatické ukládání není dostupné. Použij Uložit kalkulačku (HTML).');}}
@@ -38,4 +39,9 @@ let opened=[];window.addEventListener('beforeprint',()=>{opened=Array.from(docum
 try{const saved=localStorage.getItem(key);if(saved)apply(JSON.parse(saved));else if(embedded)apply(embedded);}catch(e){if(embedded)apply(embedded);}
 window.cloudAdapter={id:'car',capture,apply};document.addEventListener('input',e=>{if(fields().includes(e.target))save();});document.addEventListener('change',e=>{if(fields().includes(e.target))save();});save();
 })();
-</script><script type="module" src="./cloud.js?v=8"></script></html>
+</script><script type="module">
+if(new URLSearchParams(location.hash.slice(1)).has('kopie')){
+ const p=document.createElement('div');p.style.cssText='padding:12px;margin:8px 0;border:1px solid #ccd9d5;border-radius:8px;background:#fff;color:#173b35;font:14px system-ui';
+ p.textContent='Vlastní kopie • ukládá se pouze v tomto prohlížeči. Ulož si tuto adresu do záložek a zálohuj hodnoty do JSON. Tato kopie není synchronizována s původní kalkulací.';document.querySelector('main').prepend(p);
+}else import('./cloud.js?v=9');
+</script></html>
